@@ -42,7 +42,8 @@ class ToolDetectionTests(unittest.TestCase):
         cls.packages = {p["kind"]: p for p in cls.mod.on_demand_packages(CACHE)}
 
         cls.tmp = tempfile.TemporaryDirectory()
-        base = Path(cls.tmp.name)
+        # Expand 8.3 short names such as RUNNER~1, as the launcher does.
+        base = Path(cls.tmp.name).resolve()
         cls.base = base
         cls.launcher = base / "probe.exe"
         cls.mod.compile_launcher(cls.mod.find_csc(), cls.launcher, portable=False)

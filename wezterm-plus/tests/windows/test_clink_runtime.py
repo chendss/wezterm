@@ -39,7 +39,7 @@ class ClinkRuntimeTests(unittest.TestCase):
         clink = DEPS / "clink" / "clink_x64.exe"
         git_exe = DEPS / "git" / "cmd" / "git.exe"
         with tempfile.TemporaryDirectory() as td:
-            profile = Path(td)
+            profile = Path(td).resolve()
             shutil.copy2(STAGE / "config" / "windows" / "clink_settings", profile / "clink_settings")
             shutil.copy2(STAGE / "config" / "windows" / "inputrc", profile / ".inputrc")
             env = self._env(profile, str(profile))
