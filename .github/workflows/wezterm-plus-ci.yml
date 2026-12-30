@@ -1,0 +1,28 @@
+name: wezterm-plus-ci
+
+on:
+  push:
+    paths:
+      - "wezterm-plus/**"
+      - ".github/workflows/wezterm-plus-*.yml"
+  pull_request:
+    paths:
+      - "wezterm-plus/**"
+      - ".github/workflows/wezterm-plus-*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wezterm-plus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python scripts/run-tests.py

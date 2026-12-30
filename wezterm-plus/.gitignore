@@ -1,0 +1,16 @@
+# Build outputs and caches must never be committed.
+/cache/
+/build/
+/dist/
+/staging/
+*.pyc
+__pycache__/
+.venv/
+*.log
+.DS_Store
+Thumbs.db
+*.exe
+*.zip
+*.dmg
+*.7z
+!licenses/**

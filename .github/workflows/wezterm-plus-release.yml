@@ -1,0 +1,80 @@
+name: wezterm-plus-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to build and publish, for example v0.1.0"
+        required: true
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wezterm-plus-release-${{ inputs.tag || github.ref_name }}
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: wezterm-plus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check that the tag matches version.json
+        run: |
+          $expected = "v" + (Get-Content version.json -Raw | ConvertFrom-Json).version
+          if ($env:RELEASE_TAG -ne $expected) { throw "Tag $env:RELEASE_TAG does not match version.json ($expected)" }
+      - name: Install Inno Setup
+        run: |
+          $found = Get-ChildItem "$env:ProgramFiles", "${env:ProgramFiles(x86)}" -Filter "Inno Setup *" -Directory -ErrorAction SilentlyContinue
+          if (-not $found) { choco install innosetup -y --no-progress }
+      - name: Build
+        run: powershell -NoProfile -File scripts/build-windows.ps1 -RequireInstaller
+      - name: Test
+        run: python scripts/run-tests.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-windows
+          if-no-files-found: error
+          path: wezterm-plus/dist/*
+
+  publish:
+    needs: [windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-windows
+          path: release
+      - name: Verify checksums
+        working-directory: release
+        run: |
+          mv SHA256SUMS-windows-x64.txt SHA256SUMS.txt
+          sed -i 's/\r$//' SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          ls -la
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$RELEASE_TAG" release/* \
+            --verify-tag \
+            --title "WezTerm Plus $RELEASE_TAG" \
+            --notes "Unofficial WezTerm Plus distribution for Windows x64. The packages are unsigned. Missing Git and Clink are downloaded on demand."

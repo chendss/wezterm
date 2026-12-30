@@ -1,0 +1,15 @@
+# WezTerm Plus Clink/Readline bindings.
+# Right/End insert the inline suggestion, matching Clink defaults.
+# clink-accept-suggested-line would also execute the command.
+$if clink
+"\e[C": clink-insert-suggested-line
+"\e[F": clink-insert-suggested-line
+
+# Clink enhanced defaults.
+set colored-completion-prefix on
+set colored-stats on
+set mark-symlinked-directories on
+set completion-auto-query-items on
+set history-point-at-end-of-anchored-search on
+set search-ignore-case on
+$endif

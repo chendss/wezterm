@@ -1,0 +1,58 @@
+#!/bin/bash
+# WezTerm Plus macOS launcher. Resolves paths from this app bundle.
+set -euo pipefail
+
+APP_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RESOURCES="$APP_ROOT/Resources"
+USER_DATA="${HOME}/Library/Application Support/WezTermPlus"
+CACHE_DIR="${HOME}/Library/Caches/WezTermPlus"
+ZDOTDIR="$USER_DATA/zdotdir"
+mkdir -p "$USER_DATA" "$CACHE_DIR" "$ZDOTDIR"
+
+copy_if_missing() {
+  local src="$1" dst="$2"
+  if [[ ! -e "$dst" && -e "$src" ]]; then
+    cp "$src" "$dst"
+  fi
+}
+
+copy_if_missing "$RESOURCES/config/macos/.zshrc" "$ZDOTDIR/.zshrc"
+copy_if_missing "$RESOURCES/config/macos/.zprofile" "$ZDOTDIR/.zprofile"
+copy_if_missing "$RESOURCES/config/macos/fast-git.zsh" "$ZDOTDIR/fast-git.zsh"
+copy_if_missing "$RESOURCES/config/macos/local.zsh.example" "$ZDOTDIR/local.zsh.example"
+copy_if_missing "$RESOURCES/config/user-override.example.lua" "$USER_DATA/wezterm.lua.example"
+
+export WEZTERM_PLUS=1
+export WEZTERM_PLUS_ROOT="$RESOURCES"
+export WEZTERM_PLUS_USERDATA="$USER_DATA"
+export ZDOTDIR
+export WEZTERM_PLUS_FAST_GIT="$ZDOTDIR/fast-git.zsh"
+export WEZTERM_PLUS_AUTOSUGGEST="$RESOURCES/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+export WEZTERM_PLUS_SYNTAX="$RESOURCES/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+PATH_PREFIX=""
+if [[ -x "$RESOURCES/git/bin/git" ]]; then
+  PATH_PREFIX="$RESOURCES/git/bin"
+  export GIT_EXEC_PATH="$RESOURCES/git/libexec/git-core"
+  export GIT_TEMPLATE_DIR="$RESOURCES/git/share/git-core/templates"
+  export PREFIX="$RESOURCES/git"
+fi
+if [[ -n "$PATH_PREFIX" ]]; then
+  export PATH="$PATH_PREFIX:/usr/bin:/bin:/usr/sbin:/sbin:${PATH:-}"
+  export WEZTERM_PLUS_PATH_PREFIX="$PATH_PREFIX"
+fi
+
+unset WEZTERM_CONFIG_FILE || true
+
+WEZTERM_BIN="$RESOURCES/WezTerm.app/Contents/MacOS/wezterm"
+CONFIG_FILE="$RESOURCES/config/wezterm.lua"
+if [[ ! -x "$WEZTERM_BIN" ]]; then
+  osascript -e 'display alert "WezTerm Plus" message "Bundled WezTerm binary is missing." as critical'
+  exit 1
+fi
+if [[ ! -f "$CONFIG_FILE" ]]; then
+  osascript -e 'display alert "WezTerm Plus" message "Bundled config is missing." as critical'
+  exit 1
+fi
+
+exec "$WEZTERM_BIN" --config-file "$CONFIG_FILE" start --always-new-process

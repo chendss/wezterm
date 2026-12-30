@@ -1,0 +1,9 @@
+# Optional user extensions for WezTerm Plus.
+# Copy to $ZDOTDIR/local.zsh (see README). This file is loaded before
+# zsh-syntax-highlighting and is never overwritten by upgrades.
+
+# Example: extra PATH entries
+# export PATH="$HOME/.nvm/versions/node/current/bin:$PATH"
+
+# Example: personal aliases
+# alias gs='git status -sb'

@@ -1,0 +1,74 @@
+-- WezTerm Plus fast Git prompt for Clink.
+-- Reads .git/HEAD via git.getbranch(..., true). git.exe runs in the background
+-- only when a repository exists but its branch cannot be read that way.
+-- Optional dirty status stays off unless WEZTERM_PLUS_GIT_STATUS=1.
+
+local prompt_filter = clink.promptfilter(-100)
+
+local BLUE = "\27[38;2;137;180;250m"
+local GREEN = "\27[38;2;166;227;161m"
+local PURPLE = "\27[38;2;203;166;247m"
+local RESET = "\27[0m"
+
+local function sanitize(text)
+  return (tostring(text):gsub("%c", "?"))
+end
+
+-- Lets new tabs and splits inherit the current directory.
+local function emit_osc7(cwd)
+  local p = cwd:gsub("\\", "/"):gsub(" ", "%%20")
+  return "\27]7;file://localhost/" .. p .. "\27\\"
+end
+
+local function first_line(command)
+  local file = io.popenyield(command)
+  if not file then
+    return ""
+  end
+  local line = file:read("*l") or ""
+  file:close()
+  return line
+end
+
+local function get_git_branch()
+  local git_dir = git.getgitdir()
+  if git_dir then
+    -- A detached HEAD comes back as the short commit hash.
+    local branch = git.getbranch(git_dir, true)
+    if branch and branch ~= "" and branch ~= ".invalid" then
+      return branch
+    end
+  elseif not os.getenv("GIT_DIR") then
+    return nil
+  end
+
+  return clink.promptcoroutine(function()
+    return first_line("git branch --show-current 2>nul")
+  end, "branch")
+end
+
+local function is_dirty()
+  local v = os.getenv("WEZTERM_PLUS_GIT_STATUS")
+  if v ~= "1" and v ~= "true" then
+    return false
+  end
+  return clink.promptcoroutine(function()
+    return first_line("git --no-optional-locks status --porcelain=v1 -uno 2>nul") ~= ""
+  end, "status")
+end
+
+function prompt_filter:filter()
+  local cwd = os.getcwd()
+  local branch = get_git_branch()
+
+  local prompt = emit_osc7(cwd) .. BLUE .. sanitize(cwd) .. RESET
+  if branch and branch ~= "" then
+    local label = sanitize(branch)
+    if is_dirty() then
+      label = label .. " *"
+    end
+    prompt = prompt .. GREEN .. " (" .. label .. ")" .. RESET
+  end
+
+  return prompt .. "\n" .. PURPLE .. "λ " .. RESET, false
+end

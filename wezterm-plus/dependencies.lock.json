@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-30T03:31:00Z",
+  "notes": [
+    "Windows and macOS use the same tagged WezTerm release 20240203-110809-5046fc22. Nightly WezTerm assets are rejected.",
+    "Official WezTerm .sha256 files and GitHub asset digests were used where published. GitHub source archives have no independent checksum; hashes were computed from HTTPS downloads of pinned commits/tags on 2026-12-30 and rebuilds fail on mismatch.",
+    "kernel.org published sha256 for git-2.98.0.tar.xz matched the downloaded file."
+  ],
+  "dependencies": [
+    {
+      "name": "wezterm-windows-x64",
+      "version": "20240203-110809-5046fc22",
+      "platforms": ["windows"],
+      "arches": ["x86_64"],
+      "filename": "WezTerm-windows-20240203-110809-5046fc22.zip",
+      "url": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-windows-20240203-110809-5046fc22.zip",
+      "sha256": "57e5d03b585303d81e8b8e96d1230362852eb39aca92b3b29c7a42cfb82f9ac4",
+      "sha256_source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-windows-20240203-110809-5046fc22.zip.sha256",
+      "license": "MIT",
+      "source": "https://github.com/wezterm/wezterm/tree/20240203-110809-5046fc22"
+    },
+    {
+      "name": "wezterm-macos",
+      "version": "20240203-110809-5046fc22",
+      "platforms": ["macos"],
+      "arches": ["arm64", "x86_64"],
+      "filename": "WezTerm-macos-20240203-110809-5046fc22.zip",
+      "url": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip",
+      "sha256": "e77388cad55f2e9da95a220a89206a6c58f865874a629b7c3ea3c162f5692224",
+      "sha256_source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip.sha256",
+      "license": "MIT",
+      "source": "https://github.com/wezterm/wezterm/tree/20240203-110809-5046fc22",
+      "notes": "Official macOS zip is a Universal build covering arm64 and x86_64. Nested Mach-O architecture must still be asserted at package time."
+    },
+    {
+      "name": "clink-windows-x64",
+      "version": "1.9.38",
+      "platforms": ["windows"],
+      "arches": ["x86_64"],
+      "filename": "clink.1.9.38.b2497f.zip",
+      "url": "https://github.com/chrisant996/clink/releases/download/v1.9.38/clink.1.9.38.b2497f.zip",
+      "sha256": "875ac3407b4cdef5d72f4a939eb1c9cbf7d230abeb0f70b0a2044a283f9a296e",
+      "sha256_source": "GitHub release asset digest sha256:875ac3407b4cdef5d72f4a939eb1c9cbf7d230abeb0f70b0a2044a283f9a296e",
+      "license": "GPL-3.0",
+      "source": "https://github.com/chrisant996/clink/tree/v1.9.38"
+    },
+    {
+      "name": "clink-completions",
+      "version": "f8fc3d5c44da2d51ebd50e17607e3aff3a73b458",
+      "platforms": ["windows"],
+      "arches": ["x86_64"],
+      "filename": "clink-completions-f8fc3d5c44da2d51ebd50e17607e3aff3a73b458.zip",
+      "url": "https://github.com/vladimir-kotikov/clink-completions/archive/f8fc3d5c44da2d51ebd50e17607e3aff3a73b458.zip",
+      "sha256": "2009ec63db3c61d43a9cf255a6023611ac77e62a3d06b1b4ef902af7b885e965",
+      "sha256_source": "Computed from HTTPS download of the pinned commit archive on 2026-12-30; upstream publishes no independent checksum.",
+      "license": "MIT",
+      "source": "https://github.com/vladimir-kotikov/clink-completions/tree/f8fc3d5c44da2d51ebd50e17607e3aff3a73b458"
+    },
+    {
+      "name": "portablegit-windows-x64",
+      "version": "2.56.1.windows.2",
+      "platforms": ["windows"],
+      "arches": ["x86_64"],
+      "filename": "PortableGit-2.56.1.2-64-bit.7z.exe",
+      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe",
+      "sha256": "61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391",
+      "sha256_source": "GitHub release asset digest sha256:61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/git-for-windows/git/tree/v2.56.1.windows.2"
+    },
+    {
+      "name": "git-source",
+      "version": "2.98.0",
+      "platforms": ["macos"],
+      "arches": ["arm64", "x86_64"],
+      "filename": "git-2.98.0.tar.xz",
+      "url": "https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz",
+      "sha256": "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725",
+      "sha256_source": "https://www.kernel.org/pub/software/scm/git/sha256sums.asc",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/git/git/tree/v2.98.0",
+      "build_options": [
+        "prefix=<app>/Contents/Resources/git",
+        "NO_TCLTK=Yes",
+        "NO_GETTEXT=Yes",
+        "NO_INSTALL_HARDLINKS=Yes",
+        "CFLAGS=-arch <runner-arch> -O2"
+      ]
+    },
+    {
+      "name": "zsh-autosuggestions",
+      "version": "v0.7.1",
+      "platforms": ["macos"],
+      "arches": ["any"],
+      "filename": "zsh-autosuggestions-v0.7.1.tar.gz",
+      "url": "https://github.com/zsh-users/zsh-autosuggestions/archive/refs/tags/v0.7.1.tar.gz",
+      "sha256": "0df7affff21cd87ed298e6a3970ed08a1dd66a6efa676454ee5b091ad503badf",
+      "sha256_source": "Computed from HTTPS download of the pinned tag archive on 2026-12-30; upstream publishes no independent checksum.",
+      "license": "MIT",
+      "source": "https://github.com/zsh-users/zsh-autosuggestions/tree/v0.7.1"
+    },
+    {
+      "name": "zsh-syntax-highlighting",
+      "version": "0.8.0",
+      "platforms": ["macos"],
+      "arches": ["any"],
+      "filename": "zsh-syntax-highlighting-0.8.0.tar.gz",
+      "url": "https://github.com/zsh-users/zsh-syntax-highlighting/archive/refs/tags/0.8.0.tar.gz",
+      "sha256": "5981c19ebaab027e356fe1ee5284f7a021b89d4405cc53dc84b476c3aee9cc32",
+      "sha256_source": "Computed from HTTPS download of the pinned tag archive on 2026-12-30; upstream publishes no independent checksum.",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/zsh-users/zsh-syntax-highlighting/tree/0.8.0"
+    }
+  ]
+}

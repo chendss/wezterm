@@ -1,0 +1,44 @@
+# WezTerm Plus default Clink settings.
+# Copied into the user/portable profile. An unmodified copy follows upgrades.
+autosuggest.enable = True
+autosuggest.inline = True
+autosuggest.async = True
+autosuggest.strategy = history completion
+suggestionlist.default = False
+clink.colorize_input = True
+prompt.async = True
+clink.autoupdate = off
+clink.autostart = nul
+clink.logo = none
+clink.default_bindings = windows
+history.dupe_mode = erase_prev
+color.suggestion = #6c7086
+
+# Clink enhanced defaults, which the Clink installer enables and the ZIP does not.
+cmd.ctrld_exits = False
+color.arginfo = sgr 38;5;172
+color.argmatcher = sgr 1;38;5;40
+color.cmd = bold
+color.cmdredir = sgr 38;5;172
+color.cmdsep = sgr 38;5;135
+color.comment_row = sgr 38;5;87;48;5;18
+color.description = sgr 38;5;39
+color.doskey = sgr 1;38;5;75
+color.executable = sgr 1;38;5;33
+color.filtered = bold
+color.flag = sgr 38;5;117
+color.hidden = sgr 38;5;160
+color.histexpand = sgr 97;48;5;55
+color.horizscroll = sgr 38;5;16;48;5;30
+color.input = sgr 38;5;214
+color.readonly = sgr 38;5;28
+color.selection = sgr 38;5;16;48;5;179
+color.suggestionlist_dim = sgr 38;5;242
+color.suggestionlist_highlight = sgr 38;5;87
+color.suggestionlist_markup = sgr 38;2;253;174;31
+color.suggestionlist_selected = sgr 48;5;238
+color.unrecognized = sgr 38;5;203
+history.max_lines = 25000
+history.time_stamp = show
+match.expand_envvars = True
+match.substring = True
