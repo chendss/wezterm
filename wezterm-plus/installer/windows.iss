@@ -37,6 +37,9 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\{#MyAppExeName}
+SetupIconFile={#AddBackslash(StagingDir)}..\wezterm.ico
+; Makes Explorer drop icons cached from earlier versions.
+ChangesAssociations=yes
 CloseApplications=yes
 RestartApplications=no
 UsePreviousAppDir=yes
@@ -66,13 +69,13 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 ; The trailing "\." keeps a drive root such as C:\ from escaping the closing quote.
 [Registry]
 Root: HKA; Subkey: "Software\Classes\Directory\shell\WezTermPlus"; ValueType: string; ValueData: "{code:ContextMenuLabel}"; Flags: uninsdeletekey; Tasks: contextmenu
-Root: HKA; Subkey: "Software\Classes\Directory\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\wezterm\wezterm-gui.exe"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Directory\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\{#MyAppExeName}"; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\Directory\shell\WezTermPlus\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" --cwd ""%V\."""; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\Directory\Background\shell\WezTermPlus"; ValueType: string; ValueData: "{code:ContextMenuLabel}"; Flags: uninsdeletekey; Tasks: contextmenu
-Root: HKA; Subkey: "Software\Classes\Directory\Background\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\wezterm\wezterm-gui.exe"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Directory\Background\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\{#MyAppExeName}"; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\Directory\Background\shell\WezTermPlus\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" --cwd ""%V\."""; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\Drive\shell\WezTermPlus"; ValueType: string; ValueData: "{code:ContextMenuLabel}"; Flags: uninsdeletekey; Tasks: contextmenu
-Root: HKA; Subkey: "Software\Classes\Drive\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\wezterm\wezterm-gui.exe"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Drive\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\{#MyAppExeName}"; Tasks: contextmenu
 Root: HKA; Subkey: "Software\Classes\Drive\shell\WezTermPlus\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" --cwd ""%V\."""; Tasks: contextmenu
 
 [Run]

@@ -1,7 +1,7 @@
 # WezTerm Plus test report
 
 Date: 2026-12-30  
-Distribution: WezTerm Plus 0.1.0 (unofficial)  
+Distribution: WezTerm Plus 0.1.1 (unofficial)  
 Host: Windows 10/11 x64, Git Bash, PowerShell 5.1, Python 3.14  
 Pinned WezTerm: `20240203-110809-5046fc22`  
 This report distinguishes static checks, local CLI tests, local desktop tests, and items that were not run.
@@ -19,8 +19,8 @@ No GitHub remote was created. Nothing was pushed or published. Signing keys were
 
 | File | Size | SHA256 |
 |---|---|---|
-| `dist/WezTermPlus-v0.1.0-windows-x64-portable.zip` | 68,732,309 bytes (65 MiB) | `17cc8c229affc4b758102fba530495fea65ee35231eef249dcdbd76ef80dc3cc` |
-| `dist/WezTermPlus-v0.1.0-windows-x64-setup.exe` | 45,415,650 bytes (43 MiB) | `95d1ce042f234166bd68cb2ea1ada22ceaa44385b010a99eaf0abc7960f6f48e` |
+| `dist/WezTermPlus-v0.1.1-windows-x64-portable.zip` | 68,831,455 bytes (65 MiB) | `e6b7d913cf84a1f6afb712b067eedd519fee61fa55d3c015c7c31bec0bd3606b` |
+| `dist/WezTermPlus-v0.1.1-windows-x64-setup.exe` | 45,687,938 bytes (43 MiB) | `c457ccb5390cc3a24b9fa49600fc188fdd5f6a1bf08f2bf477503b4d9cf086a3` |
 
 The setup EXE was about 140 MB when it contained Git and Clink.
 
@@ -36,7 +36,7 @@ macOS DMG/ZIP: **NOT TESTED** (no macOS host).
 
 Command: `python scripts/run-tests.py`
 
-Result: 34 tests, all passed after the latest Windows rebuild.
+Result: 35 tests, all passed after the latest Windows rebuild.
 
 Covered:
 
@@ -47,6 +47,7 @@ Covered:
 - PortableGit integration repo with spaces/Chinese
 - Clink inject + `clink info` settings/scripts/`.inputrc`
 - Every setting in the `clink_settings` template takes effect
+- The launcher carries the official WezTerm icon
 - `--cwd` parsing for folders, drive roots, and missing directories
 - Git/Clink detection: installed, missing, broken, outdated Clink, Plus-owned copies, runtime selection and fallback
 - On-demand download: verified install, failed or tampered download installs nothing, plain HTTP mirror refused
@@ -206,5 +207,5 @@ powershell -File wezterm-plus/scripts/build-windows.ps1
 
 Local artifacts from this session:
 
-- `wezterm-plus/dist/WezTermPlus-v0.1.0-windows-x64-setup.exe`
-- `wezterm-plus/dist/WezTermPlus-v0.1.0-windows-x64-portable.zip`
+- `wezterm-plus/dist/WezTermPlus-v0.1.1-windows-x64-setup.exe`
+- `wezterm-plus/dist/WezTermPlus-v0.1.1-windows-x64-portable.zip`

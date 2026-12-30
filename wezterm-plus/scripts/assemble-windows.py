@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from exe_icon import extract_icon
 from wtp_lib import (
     CACHE_DIR,
     EXIT_OK,
@@ -149,7 +150,7 @@ def copy_licenses(stage: Path) -> None:
     copy_file(ROOT / "LICENSE", licenses / "WezTermPlus-LICENSE.txt")
 
 
-def compile_launcher(csc: str, out_exe: Path, portable: bool) -> None:
+def compile_launcher(csc: str, out_exe: Path, portable: bool, icon: Path = None) -> None:
     src_dir = ROOT / "launcher" / "windows"
     defines = "/define:PORTABLE" if portable else ""
     cmd = [
@@ -164,6 +165,8 @@ def compile_launcher(csc: str, out_exe: Path, portable: bool) -> None:
         "/r:System.IO.Compression.FileSystem.dll",
         f"/out:{out_exe}",
     ]
+    if icon:
+        cmd.append(f"/win32icon:{icon}")
     if defines:
         cmd.append(defines)
     cmd.extend(str(src) for src in sorted(src_dir.glob("*.cs")))
@@ -243,9 +246,15 @@ def assemble(stage: Path, portable: bool, cache: Path) -> None:
             copy_file(src, stage / "licenses" / name)
 
     csc = find_csc()
-    compile_launcher(csc, stage / "WezTermPlus.exe", portable=False)
+    # Shortcuts and the installer take their icon from the launcher.
+    icon = stage.parent / "wezterm.ico"
+    try:
+        extract_icon(stage / "wezterm" / "wezterm-gui.exe", icon)
+    except (OSError, ValueError) as exc:
+        raise BuildError(f"cannot read the WezTerm icon: {exc}") from exc
+    compile_launcher(csc, stage / "WezTermPlus.exe", portable=False, icon=icon)
     if portable:
-        compile_launcher(csc, stage / "WezTermPlusPortable.exe", portable=True)
+        compile_launcher(csc, stage / "WezTermPlusPortable.exe", portable=True, icon=icon)
         (stage / "portable.flag").write_text("portable\n", encoding="utf-8")
         # Portable entry point is the portable launcher.
         shutil.copy2(stage / "WezTermPlusPortable.exe", stage / "WezTermPlus.exe")

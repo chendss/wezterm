@@ -270,6 +270,7 @@ internal static class ToolInstaller
         using (var form = new Form())
         {
             form.Text = "WezTerm Plus";
+            form.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             form.FormBorderStyle = FormBorderStyle.FixedDialog;
             form.ControlBox = false;
             form.StartPosition = FormStartPosition.CenterScreen;
