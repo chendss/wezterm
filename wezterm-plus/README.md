@@ -18,6 +18,8 @@ End users do not need to install plugins, edit config files, or run init command
 
 On Windows, an already installed Git (2.23+) or Clink (1.9.5+) is reused. A missing one is downloaded once from its official release and verified by SHA256, during setup or, for the portable ZIP, after confirmation on first start. Machines that already have both need no network access. See `docs/architecture.md`.
 
+The Windows installer adds an "Open in WezTerm Plus" entry to the Explorer context menu for folders, folder backgrounds, and drives. On Windows 11 it is under "Show more options". The entry can be unchecked during setup and is removed on uninstall. The portable ZIP does not add it; `WezTermPlus.exe --cwd <dir>` opens a given directory.
+
 ## Build
 
 Python 3 is required for the shared dependency/resolver scripts. The produced installer does not require Python.

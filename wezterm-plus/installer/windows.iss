@@ -1,4 +1,4 @@
-#define MyAppName "WezTerm Plus"
+﻿#define MyAppName "WezTerm Plus"
 #define MyAppVersion GetEnv("WEZTERM_PLUS_VERSION")
 #define MyAppPublisher "WezTerm Plus"
 #define MyAppExeName "WezTermPlus.exe"
@@ -51,6 +51,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
+Name: "contextmenu"; Description: "Add ""Open in WezTerm Plus"" to the Explorer context menu"; GroupDescription: "Additional shortcuts:"
 
 ; The launcher carries the Git/Clink detection and unpacking logic shared with runtime.
 [Files]
@@ -61,6 +62,18 @@ Source: "{#StagingDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
 Name: "{group}\Uninstall {#MyAppName}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon; WorkingDir: "{app}"
+
+; The trailing "\." keeps a drive root such as C:\ from escaping the closing quote.
+[Registry]
+Root: HKA; Subkey: "Software\Classes\Directory\shell\WezTermPlus"; ValueType: string; ValueData: "{code:ContextMenuLabel}"; Flags: uninsdeletekey; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Directory\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\wezterm\wezterm-gui.exe"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Directory\shell\WezTermPlus\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" --cwd ""%V\."""; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Directory\Background\shell\WezTermPlus"; ValueType: string; ValueData: "{code:ContextMenuLabel}"; Flags: uninsdeletekey; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Directory\Background\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\wezterm\wezterm-gui.exe"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Directory\Background\shell\WezTermPlus\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" --cwd ""%V\."""; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Drive\shell\WezTermPlus"; ValueType: string; ValueData: "{code:ContextMenuLabel}"; Flags: uninsdeletekey; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Drive\shell\WezTermPlus"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\wezterm\wezterm-gui.exe"; Tasks: contextmenu
+Root: HKA; Subkey: "Software\Classes\Drive\shell\WezTermPlus\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" --cwd ""%V\."""; Tasks: contextmenu
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent
@@ -264,6 +277,22 @@ begin
   end;
 end;
 
+function ContextMenuLabel(Param: String): String;
+begin
+  { Primary language 4 is Chinese. }
+  if (GetUILanguage and $3FF) = 4 then
+    Result := '在 WezTerm Plus 中打开'
+  else
+    Result := 'Open in WezTerm Plus';
+end;
+
+procedure RemoveContextMenu;
+begin
+  RegDeleteKeyIncludingSubkeys(HKA, 'Software\Classes\Directory\shell\WezTermPlus');
+  RegDeleteKeyIncludingSubkeys(HKA, 'Software\Classes\Directory\Background\shell\WezTermPlus');
+  RegDeleteKeyIncludingSubkeys(HKA, 'Software\Classes\Drive\shell\WezTermPlus');
+end;
+
 function ToolSource(UseSystem: Boolean): String;
 begin
   if UseSystem then Result := 'system' else Result := 'private';
@@ -275,6 +304,9 @@ var
 begin
   if CurStep = ssPostInstall then
   begin
+    { An earlier install may have added the menu that is now unchecked. }
+    if not WizardIsTaskSelected('contextmenu') then
+      RemoveContextMenu;
     Ini := ExpandConstant('{app}\tools.ini');
     SetIniString('tools', 'git', ToolSource(UseSystemGit), Ini);
     SetIniString('tools', 'clink', ToolSource(UseSystemClink), Ini);

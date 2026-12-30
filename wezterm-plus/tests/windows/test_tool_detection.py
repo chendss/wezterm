@@ -191,6 +191,24 @@ class ToolDetectionTests(unittest.TestCase):
         self.assertNotEqual(self.fetch("clink", app, self.serve(tampered)), 0)
         self.assertEqual(sorted(p.name for p in app.iterdir()), ["WezTermPlus.exe", "portable.flag"])
 
+    def test_context_menu_cwd(self):
+        folder = self.base / "menu dir 中文"
+        folder.mkdir()
+        drive = folder.anchor
+
+        def resolve(raw):
+            out = self.base / "cwd.ini"
+            # Pass the raw command line, exactly as Explorer builds it.
+            cmd = f'"{self.launcher}" --resolve-cwd "{out}" --cwd "{raw}"'
+            self.assertEqual(subprocess.run(cmd, timeout=30).returncode, 0)
+            return read_ini(out)["cwd"]
+
+        self.assertEqual(resolve(f"{folder}\\."), str(folder))
+        self.assertEqual(resolve(str(folder)), str(folder))
+        self.assertEqual(resolve(f"{drive}\\."), drive)
+        self.assertEqual(resolve(drive), drive)
+        self.assertEqual(resolve(f"{folder / 'gone'}\\."), "")
+
     def test_plain_http_mirror_is_refused(self):
         app = self.make_app("app-http", private=False)
         self.assertNotEqual(self.fetch("clink", app, "http://example.com/files"), 0)

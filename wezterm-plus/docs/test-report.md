@@ -19,8 +19,8 @@ No GitHub remote was created. Nothing was pushed or published. Signing keys were
 
 | File | Size | SHA256 |
 |---|---|---|
-| `dist/WezTermPlus-v0.1.0-windows-x64-portable.zip` | 68,731,829 bytes (66 MiB) | `d14885e394fd44703940d814a7c9b150d82af1129885add928fc6e19dcc8d844` |
-| `dist/WezTermPlus-v0.1.0-windows-x64-setup.exe` | 45,484,092 bytes (43 MiB) | `f42766d30c519feb50b67576073cc3da9775ca11ab01103e5b06c4e88293031a` |
+| `dist/WezTermPlus-v0.1.0-windows-x64-portable.zip` | 68,732,309 bytes (65 MiB) | `17cc8c229affc4b758102fba530495fea65ee35231eef249dcdbd76ef80dc3cc` |
+| `dist/WezTermPlus-v0.1.0-windows-x64-setup.exe` | 45,415,650 bytes (43 MiB) | `95d1ce042f234166bd68cb2ea1ada22ceaa44385b010a99eaf0abc7960f6f48e` |
 
 The setup EXE was about 140 MB when it contained Git and Clink.
 
@@ -36,7 +36,7 @@ macOS DMG/ZIP: **NOT TESTED** (no macOS host).
 
 Command: `python scripts/run-tests.py`
 
-Result: 33 tests, all passed after the latest Windows rebuild.
+Result: 34 tests, all passed after the latest Windows rebuild.
 
 Covered:
 
@@ -47,6 +47,7 @@ Covered:
 - PortableGit integration repo with spaces/Chinese
 - Clink inject + `clink info` settings/scripts/`.inputrc`
 - Every setting in the `clink_settings` template takes effect
+- `--cwd` parsing for folders, drive roots, and missing directories
 - Git/Clink detection: installed, missing, broken, outdated Clink, Plus-owned copies, runtime selection and fallback
 - On-demand download: verified install, failed or tampered download installs nothing, plain HTTP mirror refused
 - Windows packages contain no Git or Clink
@@ -79,6 +80,8 @@ The Windows packages download missing Git and Clink on demand. This intentionall
 | Prompt template upgrade | PASS | an unmodified old copy was replaced; an edited copy was kept |
 | Enhanced Clink defaults | PASS | with both system and downloaded Clink, input used color 214 and `type uniquen` + Tab completed `prefix_uniquename.txt` |
 | Clink template upgrade | PASS | unmodified old `clink_settings` and `.inputrc` were replaced |
+| Explorer context menu | PASS | silent setup with a separate AppId registered all three entries; invoking the shell verb opened a folder with spaces, Chinese, and `&`, and `E:\`. Unchecking on reinstall and uninstalling removed the entries |
+| Clicking the entry in Explorer, admin-mode install | NOT TESTED | |
 | Live left-drag copy, config hot reload, optional dirty status with the new config | NOT TESTED | |
 
 ## Windows desktop / package checks

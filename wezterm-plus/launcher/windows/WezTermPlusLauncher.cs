@@ -39,7 +39,7 @@ internal static class Program
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool SetConsoleCtrlHandler(IntPtr handlerRoutine, bool add);
 
-    private static readonly string[] HeadlessModes = { "--detect-tools", "--check-tool", "--resolve-tools", "--install-tool", "--fetch-tool" };
+    private static readonly string[] HeadlessModes = { "--detect-tools", "--check-tool", "--resolve-tools", "--install-tool", "--fetch-tool", "--resolve-cwd" };
 
     private static int RunHeadless(string[] args)
     {
@@ -54,6 +54,9 @@ internal static class Program
                 return 0;
             case "--install-tool":
                 ToolInstaller.Install(args[1], args[2], args[3], quiet);
+                return 0;
+            case "--resolve-cwd":
+                ToolDetection.WriteIni(args[1], "[cwd]\r\ncwd=" + ResolveCwd(args) + "\r\n");
                 return 0;
             case "--fetch-tool":
                 ToolInstaller.DownloadAndInstall(args[1], args[2], quiet);
@@ -225,6 +228,11 @@ internal static class Program
         psi.UseShellExecute = false;
         psi.CreateNoWindow = true;
         psi.Arguments = "--config-file " + Quote(configFile) + " start --always-new-process";
+        string cwd = ResolveCwd(args);
+        if (cwd != null)
+        {
+            psi.Arguments += " --cwd " + Quote(cwd);
+        }
 
         string path = Environment.GetEnvironmentVariable("PATH") ?? "";
         // A system Git that is already on PATH keeps the user's own ordering.
@@ -255,6 +263,35 @@ internal static class Program
 
         Process.Start(psi);
         return 0;
+    }
+
+    // Reads the directory given by --cwd, which the Explorer context menu passes.
+    private static string ResolveCwd(string[] args)
+    {
+        int i = Array.IndexOf(args, "--cwd");
+        if (i < 0 || i + 1 >= args.Length)
+        {
+            return null;
+        }
+        // A quoted "C:\" reaches the program as C:" because \" escapes the quote.
+        string dir = args[i + 1].TrimEnd('"').Trim();
+        if (dir.Length == 2 && dir[1] == ':')
+        {
+            dir += "\\";
+        }
+        if (dir.Length == 0)
+        {
+            return null;
+        }
+        try
+        {
+            dir = Path.GetFullPath(dir);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+        return Directory.Exists(dir) ? dir : null;
     }
 
     private static bool IsPortable(string appDir, string exePath, string[] args)
@@ -373,7 +410,10 @@ internal static class Program
         {
             return "\"\"";
         }
-        return "\"" + value.Replace("\"", "\\\"") + "\"";
+        string escaped = value.Replace("\"", "\\\"");
+        // Backslashes before the closing quote must be doubled, as in "C:\\".
+        int trailing = escaped.Length - escaped.TrimEnd('\\').Length;
+        return "\"" + escaped + new string('\\', trailing) + "\"";
     }
 
     private static bool IsAscii(string value)

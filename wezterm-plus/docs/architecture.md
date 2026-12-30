@@ -14,6 +14,8 @@ Runtime never updates itself. The only download on a user's machine is the one-t
 
 `WezTermPlus.exe` -> `wezterm-gui.exe --config-file ...` -> `cmd.exe /d /k <abs>\clink\clink_x64.exe inject --quiet`
 
+The installer registers an Explorer context menu entry under `Software\Classes` (`Directory`, `Directory\Background`, `Drive`) that runs `WezTermPlus.exe --cwd <dir>`. The launcher forwards an existing directory to `wezterm-gui start --cwd` and otherwise starts in the home directory.
+
 The launcher restores default Ctrl+C handling before starting WezTerm. Detached parents can inherit an ignore-Ctrl+C attribute, and ConPTY children keep it, which would make `ping` and Node ignore interrupt.
 
 ### Installed Git and Clink, and on-demand download
